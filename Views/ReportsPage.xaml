@@ -1,0 +1,413 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="GymMembership.Views.ReportsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:models="using:GymMembership.Models"
+    NavigationCacheMode="Disabled">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Padding="28,0,28,28" Spacing="20">
+
+            <!-- Header -->
+            <StackPanel Spacing="2">
+                <TextBlock Text="Analytics" Style="{StaticResource PageHeaderStyle}" />
+                <TextBlock Text="Financial overview and member statistics"
+                           Style="{StaticResource PageSubheaderStyle}" />
+            </StackPanel>
+
+            <!-- Filter Strip -->
+            <Border Style="{StaticResource CardStyle}" Padding="16,12">
+                <Grid>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Text="Period:" VerticalAlignment="Center" FontWeight="SemiBold" FontSize="13" />
+                        <Button Content="This Week"
+                                Command="{x:Bind ViewModel.SetPresetCommand}"
+                                CommandParameter="This Week" />
+                        <Button Content="This Month"
+                                Command="{x:Bind ViewModel.SetPresetCommand}"
+                                CommandParameter="This Month" />
+                        <Button Content="This Year"
+                                Command="{x:Bind ViewModel.SetPresetCommand}"
+                                CommandParameter="This Year" />
+                        <Button Content="Custom"
+                                Command="{x:Bind ViewModel.SetPresetCommand}"
+                                CommandParameter="Custom" />
+                        <CalendarDatePicker
+                            Header="From"
+                            Date="{x:Bind ViewModel.FilterStart, Mode=TwoWay}"
+                            Visibility="{x:Bind ViewModel.IsCustom, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+                        <CalendarDatePicker
+                            Header="To"
+                            Date="{x:Bind ViewModel.FilterEnd, Mode=TwoWay}"
+                            Visibility="{x:Bind ViewModel.IsCustom, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+                        <Button Content="Apply"
+                                Style="{StaticResource AccentButtonStyle}"
+                                Command="{x:Bind ViewModel.RefreshCommand}"
+                                Visibility="{x:Bind ViewModel.IsCustom, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+                        <TextBlock
+                            Text="{x:Bind ViewModel.PeriodLabel, Mode=OneWay}"
+                            VerticalAlignment="Center"
+                            FontSize="12"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    </StackPanel>
+                    <StackPanel HorizontalAlignment="Right" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                        <TextBlock Text="{x:Bind ViewModel.ExportStatus, Mode=OneWay}"
+                                   FontSize="11" VerticalAlignment="Center"
+                                   Foreground="{StaticResource SuccessBrush}"
+                                   MaxWidth="300" TextTrimming="CharacterEllipsis"
+                                   Visibility="{x:Bind ViewModel.ExportStatus, Mode=OneWay, Converter={StaticResource NullToVisibility}}" />
+                        <Button Content="&#xE736; Export PDF"
+                                Command="{x:Bind ViewModel.ExportPdfCommand}"
+                                Style="{StaticResource AccentButtonStyle}" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Summary Cards -->
+            <Grid ColumnSpacing="16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Total Revenue -->
+                <Border Grid.Column="0" Style="{StaticResource CardStyle}">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Total Revenue"
+                                   FontSize="12"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <TextBlock FontSize="28" FontWeight="Bold"
+                                   Foreground="{StaticResource AccentBrush}">
+                            <Run Text="₱" /><Run Text="{x:Bind ViewModel.TotalRevenue, Mode=OneWay, Converter={StaticResource DecimalFormat}}" />
+                        </TextBlock>
+                        <TextBlock Text="{x:Bind ViewModel.PeriodLabel, Mode=OneWay}"
+                                   FontSize="11"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Today's Revenue -->
+                <Border Grid.Column="1" Style="{StaticResource CardStyle}">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Today's Revenue"
+                                   FontSize="12"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <TextBlock FontSize="28" FontWeight="Bold"
+                                   Foreground="{StaticResource SuccessBrush}">
+                            <Run Text="₱" /><Run Text="{x:Bind ViewModel.TodayRevenue, Mode=OneWay, Converter={StaticResource DecimalFormat}}" />
+                        </TextBlock>
+                        <TextBlock Text="Today"
+                                   FontSize="11"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Active Members -->
+                <Border Grid.Column="2" Style="{StaticResource CardStyle}">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Active Members"
+                                   FontSize="12"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <TextBlock Text="{x:Bind ViewModel.ActiveMembersCount, Mode=OneWay}"
+                                   FontSize="28" FontWeight="Bold"
+                                   Foreground="{StaticResource InfoBrush}" />
+                        <TextBlock Text="With active membership"
+                                   FontSize="11"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Walk-in Visitors -->
+                <Border Grid.Column="3" Style="{StaticResource CardStyle}">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Walk-in Visitors"
+                                   FontSize="12"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <TextBlock Text="{x:Bind ViewModel.WalkInVisitorCount, Mode=OneWay}"
+                                   FontSize="28" FontWeight="Bold"
+                                   Foreground="{StaticResource WarningBrush}" />
+                        <TextBlock Text="{x:Bind ViewModel.PeriodLabel, Mode=OneWay}"
+                                   FontSize="11"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Charts Row: Monthly Revenue + Revenue by Plan -->
+            <Grid ColumnSpacing="16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Monthly Revenue Bar Chart -->
+                <Border Grid.Column="0" Style="{StaticResource CardStyle}">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="Monthly Revenue (Last 6 Months)"
+                                   FontWeight="SemiBold" FontSize="14" />
+                        <Grid Height="180">
+                            <ItemsControl ItemsSource="{x:Bind ViewModel.MonthlyRevenueChart, Mode=OneWay}"
+                                          VerticalAlignment="Bottom">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Orientation="Horizontal" Spacing="4"
+                                                    VerticalAlignment="Bottom"
+                                                    HorizontalAlignment="Left" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="models:ChartItem">
+                                        <StackPanel Width="56" VerticalAlignment="Bottom"
+                                                    HorizontalAlignment="Center" Spacing="2">
+                                            <TextBlock Text="{x:Bind FormattedValue}"
+                                                       FontSize="9"
+                                                       HorizontalAlignment="Center"
+                                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                       TextWrapping="NoWrap" />
+                                            <Rectangle Width="36"
+                                                       Height="{x:Bind BarHeight}"
+                                                       HorizontalAlignment="Center"
+                                                       Fill="{StaticResource AccentBrush}"
+                                                       RadiusX="3" RadiusY="3" />
+                                            <TextBlock Text="{x:Bind Label}"
+                                                       FontSize="10"
+                                                       HorizontalAlignment="Center" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Revenue by Plan (Horizontal Bars) -->
+                <Border Grid.Column="1" Style="{StaticResource CardStyle}">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="Revenue by Membership Plan"
+                                   FontWeight="SemiBold" FontSize="14" />
+                        <ItemsControl ItemsSource="{x:Bind ViewModel.PlanRevenueChart, Mode=OneWay}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="models:ChartItem">
+                                    <StackPanel Margin="0,4" Spacing="4">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{x:Bind Label}"
+                                                       FontSize="12"
+                                                       VerticalAlignment="Center"
+                                                       TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Grid.Column="1"
+                                                       Text="{x:Bind FormattedValue}"
+                                                       FontSize="12" FontWeight="SemiBold"
+                                                       VerticalAlignment="Center"
+                                                       Margin="8,0,0,0" />
+                                        </Grid>
+                                        <Grid Height="14">
+                                            <Rectangle HorizontalAlignment="Stretch" Height="14"
+                                                       Fill="{ThemeResource SubtleFillColorSecondaryBrush}"
+                                                       RadiusX="4" RadiusY="4" />
+                                            <Rectangle HorizontalAlignment="Left" Height="14"
+                                                       Width="{x:Bind BarWidth}"
+                                                       Fill="{StaticResource AccentLightBrush}"
+                                                       RadiusX="4" RadiusY="4" />
+                                        </Grid>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock Text="No plan data available."
+                                   FontSize="12"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                   Visibility="{x:Bind ViewModel.NoPlanData, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- New Member Registrations Chart -->
+            <Border Style="{StaticResource CardStyle}">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="New Member Registrations (Last 6 Months)"
+                               FontWeight="SemiBold" FontSize="14" />
+                    <Grid Height="140">
+                        <ItemsControl ItemsSource="{x:Bind ViewModel.NewMembersChart, Mode=OneWay}"
+                                      VerticalAlignment="Bottom">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <StackPanel Orientation="Horizontal" Spacing="4"
+                                                VerticalAlignment="Bottom"
+                                                HorizontalAlignment="Left" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="models:ChartItem">
+                                    <StackPanel Width="56" VerticalAlignment="Bottom"
+                                                HorizontalAlignment="Center" Spacing="2">
+                                        <TextBlock Text="{x:Bind FormattedValue}"
+                                                   FontSize="9"
+                                                   HorizontalAlignment="Center"
+                                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                        <Rectangle Width="36"
+                                                   Height="{x:Bind BarHeight}"
+                                                   HorizontalAlignment="Center"
+                                                   Fill="{StaticResource SuccessBrush}"
+                                                   RadiusX="3" RadiusY="3" />
+                                        <TextBlock Text="{x:Bind Label}"
+                                                   FontSize="10"
+                                                   HorizontalAlignment="Center" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Tables Row: Top Paying Members + Recent Payments -->
+            <Grid ColumnSpacing="16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="2*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Top Paying Members -->
+                <Border Grid.Column="0" Style="{StaticResource CardStyle}">
+                    <StackPanel Spacing="10">
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="Top Paying Members"
+                                       FontWeight="SemiBold" FontSize="14" />
+                            <TextBlock Text="{x:Bind ViewModel.PeriodLabel, Mode=OneWay}"
+                                       FontSize="11"
+                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        </StackPanel>
+                        <!-- Table Header -->
+                        <Grid Padding="0,0,0,6"
+                              BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
+                              BorderThickness="0,0,0,1">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="90" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="MEMBER"
+                                       FontWeight="SemiBold" FontSize="11"
+                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            <TextBlock Grid.Column="1" Text="TOTAL"
+                                       FontWeight="SemiBold" FontSize="11"
+                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        </Grid>
+                        <ListView ItemsSource="{x:Bind ViewModel.TopMembers, Mode=OneWay}"
+                                  SelectionMode="None"
+                                  ItemContainerStyle="{StaticResource TableListViewItemStyle}">
+                            <ListView.ItemTemplate>
+                                <DataTemplate x:DataType="models:TopMemberItem">
+                                    <Grid Padding="0,6" ColumnSpacing="8">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="90" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" Spacing="1">
+                                            <TextBlock Text="{x:Bind MemberName}"
+                                                       FontWeight="SemiBold" FontSize="13"
+                                                       TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Text="{x:Bind MemberCode}"
+                                                       FontSize="11"
+                                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                        </StackPanel>
+                                        <TextBlock Grid.Column="1"
+                                                   FontSize="13" FontWeight="SemiBold"
+                                                   VerticalAlignment="Center">
+                                            <Run Text="₱" /><Run Text="{x:Bind TotalPaid, Converter={StaticResource DecimalFormat}}" />
+                                        </TextBlock>
+                                    </Grid>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                        <TextBlock Text="No data for this period."
+                                   FontSize="12"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                   Visibility="{x:Bind ViewModel.NoTopMembers, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Recent Payments -->
+                <Border Grid.Column="1" Style="{StaticResource CardStyle}">
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="Recent Payments"
+                                   FontWeight="SemiBold" FontSize="14" />
+                        <!-- Table Header -->
+                        <Grid Style="{StaticResource TableHeaderStyle}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="100" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="140" />
+                                <ColumnDefinition Width="90" />
+                                <ColumnDefinition Width="80" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="DATE"
+                                       FontWeight="SemiBold" FontSize="11"
+                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            <TextBlock Grid.Column="1" Text="MEMBER"
+                                       FontWeight="SemiBold" FontSize="11"
+                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            <TextBlock Grid.Column="2" Text="PLAN"
+                                       FontWeight="SemiBold" FontSize="11"
+                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            <TextBlock Grid.Column="3" Text="AMOUNT"
+                                       FontWeight="SemiBold" FontSize="11"
+                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            <TextBlock Grid.Column="4" Text="METHOD"
+                                       FontWeight="SemiBold" FontSize="11"
+                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        </Grid>
+                        <ListView ItemsSource="{x:Bind ViewModel.RecentPayments, Mode=OneWay}"
+                                  SelectionMode="None"
+                                  MaxHeight="320"
+                                  ItemContainerStyle="{StaticResource TableListViewItemStyle}">
+                            <ListView.ItemTemplate>
+                                <DataTemplate x:DataType="models:PaymentDisplayRow">
+                                    <Grid Padding="12,6" ColumnSpacing="8">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="100" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="140" />
+                                            <ColumnDefinition Width="90" />
+                                            <ColumnDefinition Width="80" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0"
+                                                   Text="{x:Bind PaymentDate, Converter={StaticResource DateFormat}}"
+                                                   FontSize="12" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="1"
+                                                   Text="{x:Bind MemberName}"
+                                                   FontSize="12" VerticalAlignment="Center"
+                                                   TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Grid.Column="2"
+                                                   Text="{x:Bind PlanName}"
+                                                   FontSize="12" VerticalAlignment="Center"
+                                                   TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Grid.Column="3"
+                                                   FontSize="12" VerticalAlignment="Center"
+                                                   FontWeight="SemiBold">
+                                            <Run Text="₱" /><Run Text="{x:Bind AmountPaid, Converter={StaticResource DecimalFormat}}" />
+                                        </TextBlock>
+                                        <TextBlock Grid.Column="4"
+                                                   Text="{x:Bind PaymentMethod}"
+                                                   FontSize="11" VerticalAlignment="Center" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                        <TextBlock Text="No payments for this period."
+                                   FontSize="12"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                   Visibility="{x:Bind ViewModel.NoRecentPayments, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+        </StackPanel>
+    </ScrollViewer>
+</Page>

@@ -1,0 +1,167 @@
+<Page
+    x:Class="GymMembership.Views.AttendanceLogsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    NavigationCacheMode="Disabled">
+
+    <Grid Padding="28,0,28,28" RowSpacing="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0">
+            <StackPanel Spacing="2">
+                <TextBlock Text="Attendance Logs" Style="{StaticResource PageHeaderStyle}" />
+                <TextBlock Text="View and filter member attendance records" Style="{StaticResource PageSubheaderStyle}" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+                <Border Background="{StaticResource AccentBrush}" CornerRadius="4" Padding="8,4">
+                    <TextBlock Foreground="White" FontSize="12">
+                        <Run Text="Currently Inside: " />
+                        <Run Text="{x:Bind ViewModel.CurrentlyInside, Mode=OneWay}" FontWeight="Bold" />
+                    </TextBlock>
+                </Border>
+                <Border Background="{StaticResource InfoBrush}" CornerRadius="4" Padding="8,4">
+                    <TextBlock Foreground="White" FontSize="12">
+                        <Run Text="Member Records: " />
+                        <Run Text="{x:Bind ViewModel.TotalRecords, Mode=OneWay}" FontWeight="Bold" />
+                    </TextBlock>
+                </Border>
+                <Border Background="{StaticResource WarningBrush}" CornerRadius="4" Padding="8,4">
+                    <TextBlock Foreground="White" FontSize="12">
+                        <Run Text="Walk-in Visitors: " />
+                        <Run Text="{x:Bind ViewModel.TotalVisitors, Mode=OneWay}" FontWeight="Bold" />
+                    </TextBlock>
+                </Border>
+            </StackPanel>
+        </Grid>
+
+        <!-- Filters -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="12">
+            <CalendarDatePicker Header="From" Date="{x:Bind ViewModel.StartDate, Mode=TwoWay}" />
+            <CalendarDatePicker Header="To" Date="{x:Bind ViewModel.EndDate, Mode=TwoWay}" />
+            <ComboBox Header="Status" ItemsSource="{x:Bind ViewModel.StatusFilters}"
+                      SelectedItem="{x:Bind ViewModel.FilterStatus, Mode=TwoWay}" Width="160" />
+            <Button Content="Filter" Command="{x:Bind ViewModel.LoadCommand}"
+                    VerticalAlignment="Bottom" Height="32" />
+            <Button Content="Today" Command="{x:Bind ViewModel.ShowTodayCommand}"
+                    VerticalAlignment="Bottom" Height="32" />
+            <Button Content="This Week" Command="{x:Bind ViewModel.ShowThisWeekCommand}"
+                    VerticalAlignment="Bottom" Height="32" />
+            <Button Content="This Month" Command="{x:Bind ViewModel.ShowThisMonthCommand}"
+                    VerticalAlignment="Bottom" Height="32" />
+        </StackPanel>
+
+        <ListView Grid.Row="2" ItemsSource="{x:Bind ViewModel.Attendances, Mode=OneWay}" SelectionMode="None"
+                  ItemContainerStyle="{StaticResource TableListViewItemStyle}">
+            <ListView.Header>
+                <Grid Style="{StaticResource TableHeaderStyle}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="100" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="120" />
+                        <ColumnDefinition Width="100" />
+                        <ColumnDefinition Width="100" />
+                        <ColumnDefinition Width="130" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="MEMBER ID" FontWeight="SemiBold" FontSize="11" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock Grid.Column="1" Text="MEMBER" FontWeight="SemiBold" FontSize="11" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock Grid.Column="2" Text="DATE" FontWeight="SemiBold" FontSize="11" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock Grid.Column="3" Text="TIME IN" FontWeight="SemiBold" FontSize="11" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock Grid.Column="4" Text="TIME OUT" FontWeight="SemiBold" FontSize="11" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock Grid.Column="5" Text="STATUS" FontWeight="SemiBold" FontSize="11" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock Grid.Column="6" Text="REMARKS" FontWeight="SemiBold" FontSize="11" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                </Grid>
+            </ListView.Header>
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="12,6" ColumnSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="100" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="120" />
+                            <ColumnDefinition Width="100" />
+                            <ColumnDefinition Width="100" />
+                            <ColumnDefinition Width="130" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="{Binding Member.MemberCode}" VerticalAlignment="Center" FontSize="12" />
+                        <TextBlock Grid.Column="1" Text="{Binding Member.FullName}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="2" Text="{Binding AttendanceDate, Converter={StaticResource DateFormat}}"
+                                   VerticalAlignment="Center" FontSize="12" />
+                        <TextBlock Grid.Column="3" Text="{Binding TimeIn, Converter={StaticResource DateFormat}, ConverterParameter='hh:mm tt'}"
+                                   VerticalAlignment="Center" FontSize="12" />
+                        <TextBlock Grid.Column="4" Text="{Binding TimeOut, Converter={StaticResource DateFormat}, ConverterParameter='hh:mm tt'}"
+                                   VerticalAlignment="Center" FontSize="12" />
+                        <TextBlock Grid.Column="5" Text="{Binding Status}" VerticalAlignment="Center"
+                                   FontSize="12" FontWeight="SemiBold" />
+                        <TextBlock Grid.Column="6" Text="{Binding Remarks}" VerticalAlignment="Center"
+                                   FontSize="12" TextTrimming="CharacterEllipsis" />
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <!-- Walk-in Visitor Logs Header -->
+        <TextBlock Grid.Row="3" Text="Walk-in Visitor Logs" Style="{StaticResource SectionHeaderStyle}" FontSize="18" Margin="0,8,0,0" />
+
+        <!-- Walk-in Visitor Logs List -->
+        <ListView Grid.Row="4" ItemsSource="{x:Bind ViewModel.WalkInVisitors, Mode=OneWay}" SelectionMode="None"
+                  ItemContainerStyle="{StaticResource TableListViewItemStyle}">
+            <ListView.Header>
+                <Grid Style="{StaticResource TableHeaderStyle}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="120" />
+                        <ColumnDefinition Width="120" />
+                        <ColumnDefinition Width="100" />
+                        <ColumnDefinition Width="100" />
+                        <ColumnDefinition Width="90" />
+                        <ColumnDefinition Width="100" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="VISITOR NAME" FontWeight="SemiBold" FontSize="11" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock Grid.Column="1" Text="PHONE" FontWeight="SemiBold" FontSize="11" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock Grid.Column="2" Text="DATE" FontWeight="SemiBold" FontSize="11" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock Grid.Column="3" Text="TIME IN" FontWeight="SemiBold" FontSize="11" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock Grid.Column="4" Text="TIME OUT" FontWeight="SemiBold" FontSize="11" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock Grid.Column="5" Text="FEE" FontWeight="SemiBold" FontSize="11" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock Grid.Column="6" Text="STATUS" FontWeight="SemiBold" FontSize="11" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                </Grid>
+            </ListView.Header>
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="12,6" ColumnSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="120" />
+                            <ColumnDefinition Width="120" />
+                            <ColumnDefinition Width="100" />
+                            <ColumnDefinition Width="100" />
+                            <ColumnDefinition Width="90" />
+                            <ColumnDefinition Width="100" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="{Binding VisitorName}" FontWeight="SemiBold" VerticalAlignment="Center" FontSize="13" />
+                        <TextBlock Grid.Column="1" Text="{Binding Phone}" VerticalAlignment="Center" FontSize="12"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <TextBlock Grid.Column="2" Text="{Binding AttendanceDate, Converter={StaticResource DateFormat}}"
+                                   VerticalAlignment="Center" FontSize="12" />
+                        <TextBlock Grid.Column="3" Text="{Binding TimeIn, Converter={StaticResource DateFormat}, ConverterParameter='hh:mm tt'}"
+                                   VerticalAlignment="Center" FontSize="12" />
+                        <TextBlock Grid.Column="4" Text="{Binding TimeOut, Converter={StaticResource DateFormat}, ConverterParameter='hh:mm tt'}"
+                                   VerticalAlignment="Center" FontSize="12" />
+                        <TextBlock Grid.Column="5" VerticalAlignment="Center" FontSize="12">
+                            <Run Text="&#x20B1;" /><Run Text="{Binding FeePaid}" />
+                        </TextBlock>
+                        <TextBlock Grid.Column="6" Text="{Binding Status}" VerticalAlignment="Center"
+                                   FontSize="12" FontWeight="SemiBold" />
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</Page>

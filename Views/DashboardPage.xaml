@@ -1,0 +1,261 @@
+<Page
+    x:Class="GymMembership.Views.DashboardPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    NavigationCacheMode="Disabled">
+
+    <ScrollViewer>
+        <StackPanel Spacing="20" Padding="28,0,28,28">
+            <!-- Page Header -->
+            <StackPanel Spacing="2">
+                <TextBlock Text="Dashboard" Style="{StaticResource PageHeaderStyle}" />
+                <TextBlock Text="Overview of your gym's key metrics and activity" Style="{StaticResource PageSubheaderStyle}" />
+            </StackPanel>
+
+            <!-- Stats Cards Row 1: Members -->
+            <Grid ColumnSpacing="14">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" CornerRadius="10" Padding="20,18" Background="#5B5EA6">
+                    <Grid>
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Total Members" FontSize="12" Foreground="#BBFFFFFF" />
+                            <TextBlock Text="{x:Bind ViewModel.TotalMembers, Mode=OneWay}"
+                                       FontSize="32" FontWeight="Bold" Foreground="White" />
+                        </StackPanel>
+                        <FontIcon Glyph="&#xE716;" FontSize="32" Foreground="#33FFFFFF"
+                                  HorizontalAlignment="Right" VerticalAlignment="Top" />
+                    </Grid>
+                </Border>
+
+                <Border Grid.Column="1" CornerRadius="10" Padding="20,18" Background="#2ECC71">
+                    <Grid>
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Active Members" FontSize="12" Foreground="#BBFFFFFF" />
+                            <TextBlock Text="{x:Bind ViewModel.ActiveMembers, Mode=OneWay}"
+                                       FontSize="32" FontWeight="Bold" Foreground="White" />
+                        </StackPanel>
+                        <FontIcon Glyph="&#xE8FA;" FontSize="32" Foreground="#33FFFFFF"
+                                  HorizontalAlignment="Right" VerticalAlignment="Top" />
+                    </Grid>
+                </Border>
+
+                <Border Grid.Column="2" CornerRadius="10" Padding="20,18" Background="#E74C3C">
+                    <Grid>
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Expired" FontSize="12" Foreground="#BBFFFFFF" />
+                            <TextBlock Text="{x:Bind ViewModel.ExpiredMembers, Mode=OneWay}"
+                                       FontSize="32" FontWeight="Bold" Foreground="White" />
+                        </StackPanel>
+                        <FontIcon Glyph="&#xE783;" FontSize="32" Foreground="#33FFFFFF"
+                                  HorizontalAlignment="Right" VerticalAlignment="Top" />
+                    </Grid>
+                </Border>
+
+                <Border Grid.Column="3" CornerRadius="10" Padding="20,18" Background="#F39C12">
+                    <Grid>
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Suspended" FontSize="12" Foreground="#BBFFFFFF" />
+                            <TextBlock Text="{x:Bind ViewModel.SuspendedMembers, Mode=OneWay}"
+                                       FontSize="32" FontWeight="Bold" Foreground="White" />
+                        </StackPanel>
+                        <FontIcon Glyph="&#xE7BA;" FontSize="32" Foreground="#33FFFFFF"
+                                  HorizontalAlignment="Right" VerticalAlignment="Top" />
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- Stats Cards Row 2: Attendance + Revenue -->
+            <Grid ColumnSpacing="14">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" CornerRadius="10" Padding="20,18" Background="#3498DB">
+                    <Grid>
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Today's Time-Ins" FontSize="12" Foreground="#BBFFFFFF" />
+                            <TextBlock Text="{x:Bind ViewModel.TodayTimeIns, Mode=OneWay}"
+                                       FontSize="32" FontWeight="Bold" Foreground="White" />
+                        </StackPanel>
+                        <FontIcon Glyph="&#xED5A;" FontSize="32" Foreground="#33FFFFFF"
+                                  HorizontalAlignment="Right" VerticalAlignment="Top" />
+                    </Grid>
+                </Border>
+
+                <Border Grid.Column="1" CornerRadius="10" Padding="20,18" Background="#1ABC9C">
+                    <Grid>
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Today's Time-Outs" FontSize="12" Foreground="#BBFFFFFF" />
+                            <TextBlock Text="{x:Bind ViewModel.TodayTimeOuts, Mode=OneWay}"
+                                       FontSize="32" FontWeight="Bold" Foreground="White" />
+                        </StackPanel>
+                        <FontIcon Glyph="&#xED5B;" FontSize="32" Foreground="#33FFFFFF"
+                                  HorizontalAlignment="Right" VerticalAlignment="Top" />
+                    </Grid>
+                </Border>
+
+                <Border Grid.Column="2" CornerRadius="10" Padding="20,18" Background="#8E44AD">
+                    <Grid>
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Currently Inside" FontSize="12" Foreground="#BBFFFFFF" />
+                            <TextBlock Text="{x:Bind ViewModel.CurrentlyInside, Mode=OneWay}"
+                                       FontSize="32" FontWeight="Bold" Foreground="White" />
+                        </StackPanel>
+                        <FontIcon Glyph="&#xE77B;" FontSize="32" Foreground="#33FFFFFF"
+                                  HorizontalAlignment="Right" VerticalAlignment="Top" />
+                    </Grid>
+                </Border>
+
+                <Border Grid.Column="3" CornerRadius="10" Padding="20,18" Background="#34495E">
+                    <Grid>
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Monthly Income" FontSize="12" Foreground="#BBFFFFFF" />
+                            <TextBlock FontSize="26" FontWeight="Bold" Foreground="White">
+                                <Run Text="₱" />
+                                <Run Text="{x:Bind ViewModel.MonthlyIncome, Mode=OneWay, Converter={StaticResource DecimalFormat}}" />
+                            </TextBlock>
+                        </StackPanel>
+                        <FontIcon Glyph="&#xE8C7;" FontSize="32" Foreground="#33FFFFFF"
+                                  HorizontalAlignment="Right" VerticalAlignment="Top" />
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- Financial Summary Bar -->
+            <Border Style="{StaticResource CardStyle}">
+                <Grid ColumnSpacing="24">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="10">
+                        <FontIcon Glyph="&#xE7BF;" FontSize="18" Foreground="{StaticResource WarningBrush}" />
+                        <TextBlock VerticalAlignment="Center" FontSize="13">
+                            <Run Text="Pending Balances:" FontWeight="SemiBold" />
+                            <Run Text=" ₱" />
+                            <Run Text="{x:Bind ViewModel.PendingBalances, Mode=OneWay, Converter={StaticResource DecimalFormat}}" FontWeight="Bold" />
+                        </TextBlock>
+                    </StackPanel>
+                    <Border Grid.Column="1" Width="1" Background="{ThemeResource DividerStrokeColorDefaultBrush}" />
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="10">
+                        <FontIcon Glyph="&#xE8C7;" FontSize="18" Foreground="{StaticResource SuccessBrush}" />
+                        <TextBlock VerticalAlignment="Center" FontSize="13">
+                            <Run Text="Today's Income:" FontWeight="SemiBold" />
+                            <Run Text=" ₱" />
+                            <Run Text="{x:Bind ViewModel.TodayIncome, Mode=OneWay, Converter={StaticResource DecimalFormat}}" FontWeight="Bold" />
+                        </TextBlock>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Two-column bottom section -->
+            <Grid ColumnSpacing="14">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Expiring Memberships -->
+                <Border Grid.Column="0" Style="{StaticResource CardStyle}" BorderBrush="{StaticResource WarningBrush}">
+                    <StackPanel Spacing="12">
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <FontIcon Glyph="&#xE7BA;" FontSize="18" Foreground="{StaticResource WarningBrush}" />
+                            <TextBlock Text="Expiring Within 7 Days" Style="{StaticResource SectionHeaderStyle}" />
+                        </StackPanel>
+
+                        <ItemsRepeater ItemsSource="{x:Bind ViewModel.ExpiringMemberships, Mode=OneWay}">
+                            <ItemsRepeater.Layout>
+                                <StackLayout Spacing="6" />
+                            </ItemsRepeater.Layout>
+                            <ItemsRepeater.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Padding="12,8" Background="{ThemeResource SubtleFillColorSecondaryBrush}" CornerRadius="6">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Column="0" Spacing="2">
+                                                <TextBlock Text="{Binding Member.FullName}" FontWeight="SemiBold" FontSize="13" />
+                                                <TextBlock FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}">
+                                                    <Run Text="{Binding Plan.PlanName}" />
+                                                    <Run Text=" · Expires " />
+                                                    <Run Text="{Binding EndDate, Converter={StaticResource DateFormat}}" />
+                                                </TextBlock>
+                                            </StackPanel>
+                                            <Border Grid.Column="1" Background="#33F39C12" CornerRadius="4"
+                                                    Padding="8,4" VerticalAlignment="Center">
+                                                <TextBlock FontSize="12" FontWeight="Bold" Foreground="{StaticResource WarningBrush}">
+                                                    <Run Text="{Binding RemainingDays}" />
+                                                    <Run Text="d" />
+                                                </TextBlock>
+                                            </Border>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsRepeater.ItemTemplate>
+                        </ItemsRepeater>
+
+                        <TextBlock Text="No memberships expiring soon"
+                                   FontSize="13" Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                   Visibility="{x:Bind ViewModel.ExpiringMemberships.Count, Mode=OneWay, Converter={StaticResource NullToVisibility}, ConverterParameter='Invert'}" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Recent Attendance Today -->
+                <Border Grid.Column="1" Style="{StaticResource CardStyle}">
+                    <StackPanel Spacing="12">
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <FontIcon Glyph="&#xE787;" FontSize="18" Foreground="{StaticResource InfoBrush}" />
+                            <TextBlock Text="Recent Attendance Today" Style="{StaticResource SectionHeaderStyle}" />
+                        </StackPanel>
+
+                        <ItemsRepeater ItemsSource="{x:Bind ViewModel.RecentAttendance, Mode=OneWay}">
+                            <ItemsRepeater.Layout>
+                                <StackLayout Spacing="6" />
+                            </ItemsRepeater.Layout>
+                            <ItemsRepeater.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Padding="12,8" Background="{ThemeResource SubtleFillColorSecondaryBrush}" CornerRadius="6">
+                                        <Grid ColumnSpacing="12">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="80" />
+                                                <ColumnDefinition Width="80" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="{Binding Member.FullName}" FontWeight="SemiBold"
+                                                       FontSize="13" VerticalAlignment="Center" />
+                                            <TextBlock Grid.Column="1" Text="{Binding TimeIn, Converter={StaticResource DateFormat}, ConverterParameter='hh:mm tt'}"
+                                                       FontSize="12" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                            <TextBlock Grid.Column="2" Text="{Binding TimeOut, Converter={StaticResource DateFormat}, ConverterParameter='hh:mm tt'}"
+                                                       FontSize="12" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                            <Border Grid.Column="3" Background="#333498DB" CornerRadius="4"
+                                                    Padding="8,4" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding Status}" FontSize="11" FontWeight="SemiBold"
+                                                           Foreground="{StaticResource InfoBrush}" />
+                                            </Border>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsRepeater.ItemTemplate>
+                        </ItemsRepeater>
+
+                        <TextBlock Text="No attendance recorded today"
+                                   FontSize="13" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

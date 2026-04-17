@@ -1,0 +1,92 @@
+<Page
+    x:Class="GymMembership.Views.MemberListPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    NavigationCacheMode="Disabled">
+
+    <Grid Padding="28,0,28,28" RowSpacing="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Grid Grid.Row="0">
+            <StackPanel Spacing="2">
+                <TextBlock Text="Members" Style="{StaticResource PageHeaderStyle}" />
+                <TextBlock Text="Manage gym members and registrations" Style="{StaticResource PageSubheaderStyle}" />
+            </StackPanel>
+            <Button Content="+ Register New Member" Style="{StaticResource AccentButtonStyle}"
+                    HorizontalAlignment="Right" VerticalAlignment="Center"
+                    Command="{x:Bind ViewModel.AddMemberCommand}" Height="36" CornerRadius="6" />
+            <Button Content="Export QR Cards PDF" HorizontalAlignment="Right" VerticalAlignment="Center"
+                    Margin="0,0,210,0" Height="36" CornerRadius="6"
+                    Command="{x:Bind ViewModel.ExportAllQrPdfCommand}" />
+        </Grid>
+
+        <!-- Search Bar -->
+        <Grid Grid.Row="1" ColumnSpacing="10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBox Grid.Column="0" PlaceholderText="Search by name, ID, or contact..."
+                     Text="{x:Bind ViewModel.SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                     CornerRadius="6" />
+            <Button Grid.Column="1" Content="Search" Command="{x:Bind ViewModel.SearchCommand}"
+                    Height="33" CornerRadius="6" />
+            <CheckBox Grid.Column="2" Content="Show Archived"
+                      IsChecked="{x:Bind ViewModel.ShowArchived, Mode=TwoWay}" VerticalAlignment="Center" />
+        </Grid>
+
+        <!-- Member List -->
+        <ListView Grid.Row="2" ItemsSource="{x:Bind ViewModel.Members, Mode=OneWay}"
+                  SelectionMode="None"
+                  ItemContainerStyle="{StaticResource TableListViewItemStyle}">
+            <ListView.Header>
+                <Grid Style="{StaticResource TableHeaderStyle}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="100" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="100" />
+                        <ColumnDefinition Width="120" />
+                        <ColumnDefinition Width="120" />
+                        <ColumnDefinition Width="160" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="MEMBER ID" FontWeight="SemiBold" FontSize="11" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock Grid.Column="1" Text="NAME" FontWeight="SemiBold" FontSize="11" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock Grid.Column="2" Text="GENDER" FontWeight="SemiBold" FontSize="11" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock Grid.Column="3" Text="CONTACT" FontWeight="SemiBold" FontSize="11" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock Grid.Column="4" Text="REGISTERED" FontWeight="SemiBold" FontSize="11" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock Grid.Column="5" Text="ACTIONS" FontWeight="SemiBold" FontSize="11" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                </Grid>
+            </ListView.Header>
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="12,8" ColumnSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="100" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="100" />
+                            <ColumnDefinition Width="120" />
+                            <ColumnDefinition Width="120" />
+                            <ColumnDefinition Width="160" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="{Binding MemberCode}" VerticalAlignment="Center" FontSize="12" />
+                        <TextBlock Grid.Column="1" Text="{Binding FullName}" VerticalAlignment="Center" FontWeight="SemiBold" />
+                        <TextBlock Grid.Column="2" Text="{Binding Gender}" VerticalAlignment="Center" FontSize="12" />
+                        <TextBlock Grid.Column="3" Text="{Binding ContactNumber}" VerticalAlignment="Center" FontSize="12" />
+                        <TextBlock Grid.Column="4" Text="{Binding DateRegistered, Converter={StaticResource DateFormat}}"
+                                   VerticalAlignment="Center" FontSize="12" />
+                        <StackPanel Grid.Column="5" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                            <HyperlinkButton Content="View" Tag="{Binding}" Click="ViewMember_Click" />
+                            <HyperlinkButton Content="Edit" Tag="{Binding}" Click="EditMember_Click" />
+                        </StackPanel>
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</Page>

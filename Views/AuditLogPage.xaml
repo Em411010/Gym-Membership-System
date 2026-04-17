@@ -1,0 +1,63 @@
+<Page
+    x:Class="GymMembership.Views.AuditLogPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    NavigationCacheMode="Disabled">
+
+    <Grid Padding="28,0,28,28" RowSpacing="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Spacing="2">
+            <TextBlock Text="Audit Log" Style="{StaticResource PageHeaderStyle}" />
+            <TextBlock Text="Track all user actions and system events" Style="{StaticResource PageSubheaderStyle}" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="12">
+            <CalendarDatePicker Header="From" Date="{x:Bind ViewModel.StartDate, Mode=TwoWay}" />
+            <CalendarDatePicker Header="To" Date="{x:Bind ViewModel.EndDate, Mode=TwoWay}" />
+            <Button Content="Filter" Command="{x:Bind ViewModel.LoadCommand}"
+                    VerticalAlignment="Bottom" Height="32" />
+        </StackPanel>
+
+        <ListView Grid.Row="2" ItemsSource="{x:Bind ViewModel.Logs, Mode=OneWay}" SelectionMode="None"
+                  ItemContainerStyle="{StaticResource TableListViewItemStyle}">
+            <ListView.Header>
+                <Grid Style="{StaticResource TableHeaderStyle}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="160" />
+                        <ColumnDefinition Width="120" />
+                        <ColumnDefinition Width="160" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="DATE/TIME" FontWeight="SemiBold" FontSize="11" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock Grid.Column="1" Text="USER" FontWeight="SemiBold" FontSize="11" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock Grid.Column="2" Text="ACTION" FontWeight="SemiBold" FontSize="11" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock Grid.Column="3" Text="DESCRIPTION" FontWeight="SemiBold" FontSize="11" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                </Grid>
+            </ListView.Header>
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="12,6" ColumnSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="160" />
+                            <ColumnDefinition Width="120" />
+                            <ColumnDefinition Width="160" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="{Binding CreatedAt, Converter={StaticResource DateFormat}, ConverterParameter='MM/dd/yyyy hh:mm tt'}"
+                                   VerticalAlignment="Center" FontSize="12" />
+                        <TextBlock Grid.Column="1" Text="{Binding User.FullName}" VerticalAlignment="Center" FontSize="12" />
+                        <TextBlock Grid.Column="2" Text="{Binding Action}" VerticalAlignment="Center"
+                                   FontWeight="SemiBold" FontSize="12" />
+                        <TextBlock Grid.Column="3" Text="{Binding Description}" VerticalAlignment="Center"
+                                   FontSize="12" TextTrimming="CharacterEllipsis" />
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</Page>

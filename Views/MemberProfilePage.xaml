@@ -1,0 +1,173 @@
+<Page
+    x:Class="GymMembership.Views.MemberProfilePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    NavigationCacheMode="Disabled">
+
+    <ScrollViewer>
+        <StackPanel Spacing="16" MaxWidth="900" HorizontalAlignment="Left" Padding="28,0,28,28">
+            <StackPanel Orientation="Horizontal" Spacing="12">
+                <Button Content="← Back" Click="Back_Click" CornerRadius="6" />
+                <StackPanel Spacing="0" VerticalAlignment="Center">
+                    <TextBlock Text="Member Profile" Style="{StaticResource PageHeaderStyle}" />
+                    <TextBlock Text="View member details, memberships, and history" Style="{StaticResource PageSubheaderStyle}" />
+                </StackPanel>
+            </StackPanel>
+
+            <!-- Member Info Card -->
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    CornerRadius="8" Padding="24" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1">
+                <Grid ColumnSpacing="24">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Spacing="8">
+                        <TextBlock FontSize="22" FontWeight="Bold" Text="{x:Bind ViewModel.Member.FullName, Mode=OneWay}" />
+                        <TextBlock FontSize="14" Foreground="{ThemeResource TextFillColorSecondaryBrush}">
+                            <Run Text="ID: " />
+                            <Run Text="{x:Bind ViewModel.Member.MemberCode, Mode=OneWay}" FontWeight="SemiBold" />
+                        </TextBlock>
+
+                        <Grid ColumnSpacing="24" RowSpacing="8" Margin="0,12,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="140" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition /><RowDefinition /><RowDefinition />
+                                <RowDefinition /><RowDefinition /><RowDefinition />
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Gender:" FontWeight="SemiBold" />
+                            <TextBlock Grid.Row="0" Grid.Column="1" Text="{x:Bind ViewModel.Member.Gender, Mode=OneWay}" />
+                            <TextBlock Grid.Row="1" Grid.Column="0" Text="Birth Date:" FontWeight="SemiBold" />
+                            <TextBlock Grid.Row="1" Grid.Column="1" Text="{x:Bind ViewModel.Member.BirthDate, Mode=OneWay, Converter={StaticResource DateFormat}}" />
+                            <TextBlock Grid.Row="2" Grid.Column="0" Text="Contact:" FontWeight="SemiBold" />
+                            <TextBlock Grid.Row="2" Grid.Column="1" Text="{x:Bind ViewModel.Member.ContactNumber, Mode=OneWay}" />
+                            <TextBlock Grid.Row="3" Grid.Column="0" Text="Address:" FontWeight="SemiBold" />
+                            <TextBlock Grid.Row="3" Grid.Column="1" Text="{x:Bind ViewModel.Member.Address, Mode=OneWay}" TextWrapping="Wrap" />
+                            <TextBlock Grid.Row="4" Grid.Column="0" Text="Emergency:" FontWeight="SemiBold" />
+                            <TextBlock Grid.Row="4" Grid.Column="1">
+                                <Run Text="{x:Bind ViewModel.Member.EmergencyContactName, Mode=OneWay}" />
+                                <Run Text=" - " />
+                                <Run Text="{x:Bind ViewModel.Member.EmergencyContactNumber, Mode=OneWay}" />
+                            </TextBlock>
+                            <TextBlock Grid.Row="5" Grid.Column="0" Text="Registered:" FontWeight="SemiBold" />
+                            <TextBlock Grid.Row="5" Grid.Column="1" Text="{x:Bind ViewModel.Member.DateRegistered, Mode=OneWay, Converter={StaticResource DateFormat}}" />
+                        </Grid>
+
+                        <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,12,0,0">
+                            <Button Content="Edit Member" Command="{x:Bind ViewModel.EditCommand}" />
+                            <Button Content="&#xE749; Export QR as PDF" Command="{x:Bind ViewModel.PrintQrCodeCommand}"
+                                    Style="{StaticResource AccentButtonStyle}" CornerRadius="6" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- QR Code -->
+                    <Border Grid.Column="1" Background="White" CornerRadius="8" Padding="12"
+                            Width="180" Height="180" VerticalAlignment="Top">
+                        <Image x:Name="QrImage" Stretch="Uniform" />
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- Active Membership -->
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    CornerRadius="8" Padding="20" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="Active Membership" FontWeight="SemiBold" FontSize="16" />
+                    <StackPanel Visibility="{x:Bind ViewModel.ActiveMembership, Mode=OneWay, Converter={StaticResource NullToVisibility}}" Spacing="4">
+                        <TextBlock>
+                            <Run Text="Plan: " FontWeight="SemiBold" />
+                            <Run Text="{x:Bind ViewModel.ActiveMembership.Plan.PlanName, Mode=OneWay}" />
+                        </TextBlock>
+                        <TextBlock>
+                            <Run Text="Period: " FontWeight="SemiBold" />
+                            <Run Text="{x:Bind ViewModel.ActiveMembership.StartDate, Mode=OneWay, Converter={StaticResource DateFormat}}" />
+                            <Run Text=" to " />
+                            <Run Text="{x:Bind ViewModel.ActiveMembership.EndDate, Mode=OneWay, Converter={StaticResource DateFormat}}" />
+                        </TextBlock>
+                        <TextBlock>
+                            <Run Text="Status: " FontWeight="SemiBold" />
+                            <Run Text="{x:Bind ViewModel.ActiveMembership.Status, Mode=OneWay}" />
+                            <Run Text=" | Remaining: " FontWeight="SemiBold" />
+                            <Run Text="{x:Bind ViewModel.ActiveMembership.RemainingDays, Mode=OneWay}" />
+                            <Run Text=" days" />
+                        </TextBlock>
+                        <TextBlock>
+                            <Run Text="Balance: ₱" FontWeight="SemiBold" />
+                            <Run Text="{x:Bind ViewModel.ActiveMembership.RemainingBalance, Mode=OneWay, Converter={StaticResource DecimalFormat}}" />
+                        </TextBlock>
+                        <Button Content="Revoke Membership" Margin="0,8,0,0"
+                                Click="RevokeMembership_Click"
+                                Background="{StaticResource DangerBrush}" Foreground="White"
+                                CornerRadius="6" Padding="12,6" FontSize="12" />
+                    </StackPanel>
+                    <TextBlock Text="No active membership" Foreground="{StaticResource DangerBrush}"
+                               Visibility="{x:Bind ViewModel.ActiveMembership, Mode=OneWay, Converter={StaticResource NullToVisibility}, ConverterParameter='Invert'}" />
+                </StackPanel>
+            </Border>
+
+            <!-- Payment History -->
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    CornerRadius="8" Padding="20" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="Payment History" FontWeight="SemiBold" FontSize="16" />
+                    <ListView ItemsSource="{x:Bind ViewModel.Payments, Mode=OneWay}" SelectionMode="None" MaxHeight="200">
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnSpacing="12" Padding="4">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="120" />
+                                        <ColumnDefinition Width="100" />
+                                        <ColumnDefinition Width="100" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="{Binding PaymentDate, Converter={StaticResource DateFormat}}" FontSize="12" />
+                                    <TextBlock Grid.Column="1" FontSize="12">
+                                        <Run Text="₱" />
+                                        <Run Text="{Binding AmountPaid, Converter={StaticResource DecimalFormat}}" />
+                                    </TextBlock>
+                                    <TextBlock Grid.Column="2" Text="{Binding PaymentMethod}" FontSize="12" />
+                                    <TextBlock Grid.Column="3" Text="{Binding Remarks}" FontSize="12" TextTrimming="CharacterEllipsis" />
+                                </Grid>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                </StackPanel>
+            </Border>
+
+            <!-- Attendance History -->
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    CornerRadius="8" Padding="20" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="Attendance History" FontWeight="SemiBold" FontSize="16" />
+                    <ListView ItemsSource="{x:Bind ViewModel.Attendances, Mode=OneWay}" SelectionMode="None" MaxHeight="250">
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnSpacing="12" Padding="4">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="120" />
+                                        <ColumnDefinition Width="100" />
+                                        <ColumnDefinition Width="100" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="{Binding AttendanceDate, Converter={StaticResource DateFormat}}" FontSize="12" />
+                                    <TextBlock Grid.Column="1" Text="{Binding TimeIn, Converter={StaticResource DateFormat}, ConverterParameter='hh:mm tt'}" FontSize="12" />
+                                    <TextBlock Grid.Column="2" Text="{Binding TimeOut, Converter={StaticResource DateFormat}, ConverterParameter='hh:mm tt'}" FontSize="12" />
+                                    <TextBlock Grid.Column="3" Text="{Binding Status}" FontSize="12" />
+                                </Grid>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

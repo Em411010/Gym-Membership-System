@@ -1,0 +1,12 @@
+<Window
+    x:Class="GymMembership.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:views="using:GymMembership.Views"
+    Title="Gym Membership System">
+
+    <Grid x:Name="RootGrid">
+        <views:LoginPage x:Name="LoginPage" LoginSucceeded="LoginPage_LoginSucceeded" />
+        <views:ShellPage x:Name="ShellPage" Visibility="Collapsed" LogoutRequested="ShellPage_LogoutRequested" />
+    </Grid>
+</Window>
